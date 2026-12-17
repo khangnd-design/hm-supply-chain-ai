@@ -223,19 +223,19 @@ export function CatalogPage({ onSimulateProduct }: CatalogPageProps) {
 
       {/* Table */}
       <div className="overflow-hidden rounded-xl border border-neutral-200 bg-white">
-        <div className="max-h-[560px] overflow-auto">
-          <table className="w-full text-left text-xs">
+        <div className="max-h-[560px] overflow-y-auto overflow-x-auto">
+          <table className="w-full min-w-[760px] table-fixed text-left text-xs">
             <thead className="sticky top-0 border-b border-neutral-200 bg-[#F9FAFB] text-[11px] font-semibold tracking-wider text-neutral-500 uppercase">
               <tr>
-                <th className="px-3 py-3 whitespace-nowrap">Mã SP</th>
-                <th className="px-3 py-3">Sản phẩm &amp; Nhóm</th>
-                <th className="px-3 py-3 text-right whitespace-nowrap">Giá ($)</th>
-                <th className="px-3 py-3 text-right whitespace-nowrap">Bán/tuần</th>
-                <th className="px-3 py-3 text-right whitespace-nowrap">Tồn kho</th>
-                <th className="px-3 py-3 text-right whitespace-nowrap">Safety Stock</th>
-                <th className="px-3 py-3 text-right whitespace-nowrap">Lead</th>
-                <th className="px-3 py-3 text-center whitespace-nowrap">Rủi ro</th>
-                <th className="px-3 py-3 text-right whitespace-nowrap">Thao tác</th>
+                <th className="w-[88px] px-2.5 py-3 whitespace-nowrap">Mã SP</th>
+                <th className="px-2.5 py-3">Sản phẩm &amp; Nhóm</th>
+                <th className="w-[66px] px-2.5 py-3 text-right whitespace-nowrap">Giá</th>
+                <th className="w-[74px] px-2.5 py-3 text-right whitespace-nowrap">Bán/tuần</th>
+                <th className="w-[72px] px-2.5 py-3 text-right whitespace-nowrap">Tồn kho</th>
+                <th className="w-[68px] px-2.5 py-3 text-right whitespace-nowrap">Safety</th>
+                <th className="w-[50px] px-2.5 py-3 text-right whitespace-nowrap">Lead</th>
+                <th className="w-[86px] px-2.5 py-3 text-center whitespace-nowrap">Rủi ro</th>
+                <th className="w-[98px] px-2.5 py-3 text-right whitespace-nowrap">Thao tác</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-neutral-200 text-neutral-700">
@@ -257,41 +257,44 @@ export function CatalogPage({ onSimulateProduct }: CatalogPageProps) {
                     key={item.article_id}
                     className="transition-[background-color] duration-150 hover:bg-neutral-50"
                   >
-                    <td className="tabular-nums px-3 py-2.5 font-mono font-medium whitespace-nowrap text-[#0F4C81]">
+                    <td className="tabular-nums px-2.5 py-2.5 font-mono font-medium whitespace-nowrap text-[#0F4C81]">
                       {item.article_id}
                     </td>
-                    <td className="min-w-0 px-3 py-2.5">
-                      <div className="truncate font-semibold text-neutral-900">
+                    <td className="px-2.5 py-2.5">
+                      <div className="truncate font-semibold text-neutral-900" title={item.prod_name}>
                         {item.prod_name}
                       </div>
-                      <div className="truncate text-[11px] text-neutral-500">
-                        {item.product_group_name} · {item.product_type_name} ·{" "}
+                      <div
+                        className="truncate text-[11px] text-neutral-500"
+                        title={`${item.product_group_name} · ${item.product_type_name}`}
+                      >
+                        {item.product_group_name} ·{" "}
                         {item.complexity_status === "C" ? "Phức tạp (C)" : "Cơ bản (B)"}
                       </div>
                     </td>
-                    <td className="tabular-nums px-3 py-2.5 text-right font-medium whitespace-nowrap text-neutral-900">
+                    <td className="tabular-nums px-2.5 py-2.5 text-right font-medium whitespace-nowrap text-neutral-900">
                       ${item.price.toFixed(2)}
                     </td>
-                    <td className="tabular-nums px-3 py-2.5 text-right font-semibold whitespace-nowrap text-neutral-900">
+                    <td className="tabular-nums px-2.5 py-2.5 text-right font-semibold whitespace-nowrap text-neutral-900">
                       {item.weekly_velocity.toLocaleString("en-US")}
                     </td>
-                    <td className="tabular-nums px-3 py-2.5 text-right whitespace-nowrap">
+                    <td className="tabular-nums px-2.5 py-2.5 text-right whitespace-nowrap">
                       {item.Initial_Inventory.toLocaleString("en-US")}
                     </td>
-                    <td className="tabular-nums px-3 py-2.5 text-right whitespace-nowrap text-neutral-500">
+                    <td className="tabular-nums px-2.5 py-2.5 text-right whitespace-nowrap text-neutral-500">
                       {item.safety_stock.toLocaleString("en-US")}
                     </td>
-                    <td className="tabular-nums px-3 py-2.5 text-right whitespace-nowrap">
+                    <td className="tabular-nums px-2.5 py-2.5 text-right whitespace-nowrap">
                       {item.Lead_Time_Days}d
                     </td>
-                    <td className="px-3 py-2.5 text-center whitespace-nowrap">
+                    <td className="px-2.5 py-2.5 text-center whitespace-nowrap">
                       {riskBadge(item.risk_level)}
                     </td>
-                    <td className="px-3 py-2.5 text-right whitespace-nowrap">
+                    <td className="px-2.5 py-2.5 text-right whitespace-nowrap">
                       <button
                         type="button"
                         onClick={() => onSimulateProduct(item.article_id)}
-                        className="inline-flex items-center gap-1 rounded-md border border-neutral-200 bg-white px-2.5 py-1 text-[11px] font-semibold whitespace-nowrap text-neutral-800 transition-[background-color,border-color] duration-150 hover:border-[#C8102E] hover:text-[#C8102E]"
+                        className="inline-flex items-center gap-1 rounded-md border border-neutral-200 bg-white px-2 py-1 text-[11px] font-semibold whitespace-nowrap text-neutral-800 transition-[background-color,border-color] duration-150 hover:border-[#C8102E] hover:text-[#C8102E]"
                       >
                         <PlayCircle className="h-3.5 w-3.5 shrink-0" strokeWidth={1.75} />
                         Mô phỏng
